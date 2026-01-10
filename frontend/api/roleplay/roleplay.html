@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>跨时空对话 - 与书中角色共鸣</title>
+    <link rel="stylesheet" href="roleplay.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="rp-container">
+        <div id="setup-area" class="setup-card">
+            <header>
+                <h1><i class="fas fa-user-clock"></i> 跨时空对话</h1>
+                <p>输入书籍与角色，开启一场跨越次元的交流</p>
+            </header>
+            <div class="input-group">
+                <label>书籍名称</label>
+                <input type="text" id="book-title" placeholder="例如：三体">
+            </div>
+            <div class="input-group">
+                <label>角色或作者名称</label>
+                <input type="text" id="role-name" placeholder="例如：叶文洁 或 刘慈欣">
+            </div>
+            <div class="input-group">
+                <label>想说的话</label>
+                <textarea id="first-input" placeholder="你好，我想问你..."></textarea>
+            </div>
+            <button id="start-btn" onclick="startRoleplay()">开始对话</button>
+        </div>
+
+        <div id="chat-area" class="chat-wrapper hidden">
+            <header class="chat-header">
+                <div class="character-info">
+                    <span id="current-role">角色名</span>
+                    <small id="current-book">《书籍名》</small>
+                </div>
+                <button class="exit-btn" onclick="exitRoleplay()">结束对话</button>
+            </header>
+            
+            <div id="messages" class="message-container">
+                </div>
+
+            <div class="input-box">
+                <textarea id="user-msg" placeholder="输入你的回复..."></textarea>
+                <button id="send-btn" onclick="sendReply()">
+                    <i class="fas fa-paper-plane"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="../../app.js"></script>
+    <script src="roleplay.js"></script>
+</body>
+</html>

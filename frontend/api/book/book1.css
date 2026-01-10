@@ -1,0 +1,23 @@
+/* 隐藏滚动条但保留功能 */
+#detailSidebar::-webkit-scrollbar {
+    width: 6px;
+}
+#detailSidebar::-webkit-scrollbar-thumb {
+    background: #e2e8f0;
+    border-radius: 10px;
+}
+
+/* 关系图节点样式增强 */
+#cy {
+    background-image: radial-gradient(#e5e7eb 1px, transparent 1px);
+    background-size: 20px 20px;
+}
+
+/* 加载动画补丁 */
+@keyframes pulse-soft {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+}
+.loading-pulse {
+    animation: pulse-soft 2s infinite;
+}

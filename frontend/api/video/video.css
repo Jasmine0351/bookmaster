@@ -1,0 +1,27 @@
+body { background: #f0f2f5; font-family: sans-serif; margin: 0; display: flex; }
+.video-container { display: flex; width: 100vw; height: 100vh; }
+
+.video-sidebar { width: 300px; background: #fff; border-right: 1px solid #ddd; padding: 20px; overflow-y: auto; }
+.task-list { margin-top: 15px; }
+.task-item { padding: 10px; border-bottom: 1px solid #eee; cursor: pointer; font-size: 14px; }
+.task-item:hover { background: #f8f9fa; }
+
+.video-main { flex: 1; padding: 40px; overflow-y: auto; }
+.generate-card, .status-card { background: #fff; padding: 30px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); max-width: 600px; margin: 0 auto; }
+
+.input-group { margin-bottom: 20px; }
+.input-group label { display: block; margin-bottom: 8px; font-weight: bold; color: #333; }
+.input-group input, .input-group select, .input-group textarea {
+    width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 6px; box-sizing: border-box;
+}
+
+#submit-btn { 
+    width: 100%; padding: 15px; background: #8B5CF6; color: white; border: none; 
+    border-radius: 8px; font-size: 16px; cursor: pointer; transition: 0.3s;
+}
+#submit-btn:hover { background: #7c3aed; }
+
+.hidden { display: none; }
+
+.progress-container { width: 100%; height: 10px; background: #eee; border-radius: 5px; margin: 15px 0; }
+.progress-bar { height: 100%; background: #10B981; width: 0%; transition: width 0.5s; border-radius: 5px; }

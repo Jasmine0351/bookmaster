@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI 角色扮演聊天</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="../../style.css"> <link rel="stylesheet" href="chat.css">
+</head>
+<body>
+    <div class="app-container">
+        <aside class="sidebar">
+    <div class="character-profile">
+        <div class="avatar-container">
+            <img src="https://api.dicebear.com/7.x/bottts/svg?seed=Felix" alt="AI Avatar" id="ai-avatar">
+            <div class="status-indicator online"></div>
+        </div>
+        <h2 id="character-name">AI 守護者</h2>
+        <p class="character-tag">沉浸式角色扮演</p>
+    </div>
+
+    <div class="sidebar-content">
+        <div class="info-pill">
+            <i class="fas fa-fingerprint"></i>
+            <div class="pill-text">
+                <span>會話 ID</span>
+                <code id="conv-id">未開始</code>
+            </div>
+        </div>
+
+        <button class="bubble-btn new-chat-btn" onclick="resetChat()">
+            <i class="fas fa-plus-circle"></i> 開啟新對話
+        </button>
+    </div>
+
+    <div class="sidebar-footer">
+        <a href="../../index.html" class="bubble-btn back-btn">
+            <i class="fas fa-chevron-left"></i> 返回主頁
+        </a>
+    </div>
+</aside>
+        
+
+        <main class="chat-main">
+            <header class="chat-header">
+                <div class="header-left">
+                    <i class="fas fa-comments chat-icon"></i>
+                    <span>角色扮演對話</span>
+                </div>
+                <div class="header-right">
+                    <span id="api-status" class="status-online"><i class="fas fa-circle"></i> 服務在線</span>
+                </div>
+            </header>
+
+            <div id="chat-messages" class="messages-container">
+                <div class="message ai-message">
+                    <div class="message-content">
+                        你好！我是你的 AI 夥伴。準備好開始一段精彩的角色扮演故事了嗎？請在下方輸入你想說的話。
+                    </div>
+                </div>
+            </div>
+
+            <footer class="chat-input-area">
+                <div class="input-wrapper">
+                    <textarea id="user-input" placeholder="輸入訊息..." rows="1"></textarea>
+                    <button id="send-btn" class="send-btn" disabled>
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </div>
+            </footer>
+        </main>
+    </div>
+
+    <script src="../../app.js"></script>
+    <script src="chat.js"></script>
+</body>
+</html>

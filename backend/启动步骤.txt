@@ -1,0 +1,112 @@
+==============================================
+📋 BookMaster 启动步骤
+==============================================
+
+✅ 已完成：
+-----------
+1. ✅ 创建 .env 配置文件
+2. ✅ 创建虚拟环境 (venv)
+3. ✅ 安装所有依赖包
+
+⚠️  需要您完成：
+--------------
+
+第 1 步：安装并启动 Redis
+--------------------------
+# 安装 Redis
+brew install redis
+
+# 启动 Redis
+brew services start redis
+
+# 验证（应返回 PONG）
+redis-cli ping
+
+
+第 2 步：安装并启动 PostgreSQL
+--------------------------------
+# 安装 PostgreSQL  
+brew install postgresql@14
+
+# 启动 PostgreSQL
+brew services start postgresql@14
+
+# 验证（应显示就绪）
+pg_isready
+
+
+第 3 步：创建数据库
+-------------------
+cd /Users/junbaoyang/Documents/bookmaster
+
+# 创建数据库和用户
+psql postgres -c "CREATE DATABASE bookmaster;"
+psql postgres -c "CREATE USER bookmaster WITH PASSWORD 'bookmaster123';"
+psql postgres -c "GRANT ALL PRIVILEGES ON DATABASE bookmaster TO bookmaster;"
+
+
+第 4 步：初始化数据库表
+-----------------------
+# 激活虚拟环境
+source venv/bin/activate
+
+# 运行数据库迁移
+alembic upgrade head
+
+
+第 5 步：启动服务
+-----------------
+# 方式1：一键启动（推荐）
+./一键启动.sh
+
+# 方式2：分别启动
+# 终端1：启动 API
+source venv/bin/activate
+python app.py
+
+# 终端2：启动 Worker  
+source venv/bin/activate
+celery -A worker.celery_app worker --loglevel=info --concurrency=4 --pool=solo
+
+
+第 6 步：访问 API
+-----------------
+打开浏览器访问：
+http://localhost:8000/docs
+
+在 Swagger UI 中测试：
+POST /api/chat/message
+{
+  "user_id": "test_user",
+  "message": "你好"
+}
+
+
+==============================================
+💡 提示
+==============================================
+
+1. Redis 和 PostgreSQL 只需要安装一次
+2. 数据库创建只需要执行一次
+3. 之后启动项目，只需要执行第 5 步即可
+
+==============================================
+📞 需要帮助？
+==============================================
+
+如果安装 Redis/PostgreSQL 遇到问题：
+
+macOS:
+  brew install redis
+  brew install postgresql@14
+
+Ubuntu/Debian:
+  sudo apt install redis-server
+  sudo apt install postgresql
+
+验证安装：
+  redis-cli ping
+  pg_isready
+
+==============================================
+

@@ -1,0 +1,38 @@
+BookMaster 后端项目
+====================
+
+✅ 已配置完成 | 可直接运行
+
+快速启动
+--------
+./一键启动.sh
+
+或
+
+./start.sh
+
+访问地址
+--------
+http://localhost:8000/docs
+
+配置信息
+--------
+✅ Coze Token: 已配置
+✅ Bot ID: 7574345581876133914
+✅ 数据库: bookmaster/bookmaster123
+✅ Redis: localhost:6379
+
+文档
+----
+配置完成.md - 查看配置清单
+开始使用.md - 启动指南
+文档索引.md - 所有文档
+README.md - 完整文档
+
+需要帮助
+--------
+./check_env.sh - 检查环境
+./scripts/run_tests.sh - 测试连接
+
+祝使用愉快！
+

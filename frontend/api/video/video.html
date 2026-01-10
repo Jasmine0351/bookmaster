@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>视频生成中心 - AI 书籍助手</title>
+    <link rel="stylesheet" href="video.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="video-container">
+        <aside class="video-sidebar">
+            <h3><i class="fas fa-history"></i> 我的视频</h3>
+            <div id="user-tasks" class="task-list">
+                </div>
+        </aside>
+
+        <main class="video-main">
+            <header>
+                <h1>AI 视频生成</h1>
+                <p>选择类型并输入书籍信息，自动为您制作精美视频</p>
+            </header>
+
+            <section class="generate-card">
+                <div class="input-group">
+                    <label>视频类型</label>
+                    <select id="video-type" onchange="toggleInputs()">
+                        <option value="three_min_intro">三分钟看书介绍</option>
+                        <option value="book_speaks">假如书籍会说话</option>
+                        <option value="golden_quote">书籍金句视频</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label>书籍名称 *</label>
+                    <input type="text" id="book-name" placeholder="输入完整书名">
+                </div>
+
+                <div class="input-group" id="group-author">
+                    <label>作者名称</label>
+                    <input type="text" id="author" placeholder="输入作者名">
+                </div>
+
+                <div id="speaks-extra" class="hidden">
+                    <div class="input-group">
+                        <label>自媒体IP名称 *</label>
+                        <input type="text" id="ip-name" placeholder="例如：读书小助手">
+                    </div>
+                    <div class="input-group">
+                        <label>自定义文案 (可选)</label>
+                        <textarea id="custom-text" placeholder="不填则自动根据书籍内容生成"></textarea>
+                    </div>
+                </div>
+
+                <button id="submit-btn" onclick="submitVideoTask()">
+                    <i class="fas fa-magic"></i> 立即生成
+                </button>
+            </section>
+
+            <section id="status-card" class="status-card hidden">
+                <div class="status-info">
+                    <h3 id="status-text">任务处理中...</h3>
+                    <div class="progress-container">
+                        <div id="progress-bar" class="progress-bar"></div>
+                    </div>
+                </div>
+                <div id="video-result" class="hidden">
+                    <video id="video-player" controls width="100%"></video>
+                    <div class="result-actions">
+                        <a id="download-btn" class="btn" download>下载视频</a>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="../../app.js"></script>
+    <script src="video.js"></script>
+</body>
+</html>

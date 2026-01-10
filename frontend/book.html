@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>书籍探索 - BookMaster</title>
+    <link rel="stylesheet" href="//unpkg.com/element-plus/dist/index.css" />
+    <script src="//unpkg.com/vue@3"></script>
+    <script src="//unpkg.com/element-plus"></script>
+    <script src="//unpkg.com/axios/dist/axios.min.js"></script>
+    <script src="//unpkg.com/echarts/dist/echarts.min.js"></script>
+    <style>
+        body { margin: 0; padding: 20px; background: #f5f7fa; font-family: "Helvetica Neue", Helvetica, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "微软雅黑", Arial, sans-serif; }
+        .container { max-width: 1000px; margin: 0 auto; }
+        .header { display: flex; align-items: center; margin-bottom: 30px; }
+        .chart-box { height: 600px; width: 100%; border: 1px solid #ddd; background: #fff; margin-top: 20px; border-radius: 8px; }
+        .book-detail { 
+            white-space: pre-wrap; 
+            line-height: 1.8; 
+            color: #2c3e50; 
+            font-size: 16px; 
+            padding: 20px;
+            background: #fff;
+            border-radius: 8px;
+            min-height: 200px; /* 保证有最小高度 */
+        }
+    </style>
+</head>
+<body>
+    <div id="app">
+        <div class="container">
+            <div class="header">
+                <el-button @click="goHome" icon="el-icon-back" circle>⬅</el-button>
+                <h2 style="margin-left: 20px;">📚 书籍知识图谱</h2>
+            </div>
+
+            <el-card>
+                <div style="display: flex; gap: 10px;">
+                    <el-input v-model="query" placeholder="输入书名（如：西游记）" @keyup.enter="doSearch"></el-input>
+                    <el-button type="primary" @click="doSearch" :loading="loading">搜索</el-button>
+                </div>
+            </el-card>
+
+            <el-tabs v-if="hasSearched" v-model="activeTab" type="border-card" style="margin-top: 20px;">
+                <el-tab-pane label="📖 详情" name="detail">
+                    <div v-loading="loading" class="book-detail">{{ detailText }}</div>
+                </el-tab-pane>
+                <el-tab-pane label="🕸️ 关系图谱" name="graph">
+                    <div v-if="activeTab === 'graph'" v-loading="loading" id="mainChart" class="chart-box"></div>
+                </el-tab-pane>
+            </el-tabs>
+        </div>
+    </div>
+
+    <script>
+        const { createApp, ref, watch, nextTick } = Vue;
+        const app = createApp({
+            setup() {
+                const query = ref('');
+                const loading = ref(false);
+                const hasSearched = ref(false);
+                const activeTab = ref('detail');
+                const detailText = ref('请输入书名进行搜索...');
+                // 暂存图谱数据，等切换标签时再画
+                const cachedGraphData = ref(null);
+                
+                // ⚠️ 请确保端口号和你后端运行的一致 (你之前截图是 8000)
+                const API_URL = 'http://127.0.0.1:8000/api/books';
+
+                const goHome = () => window.location.href = 'index.html';
+
+                // 核心修复：监听标签页切换
+                watch(activeTab, (newTab) => {
+                    if (newTab === 'graph' && cachedGraphData.value) {
+                        // 如果切到了图谱页，且有数据，就画图
+                        nextTick(() => {
+                            renderChart(cachedGraphData.value);
+                        });
+                    }
+                });
+
+                const doSearch = async () => {
+                    if (!query.value) return;
+                    loading.value = true;
+                    hasSearched.value = true;
+                    detailText.value = '正在连接 AI 大脑，请稍候...'; 
+                    cachedGraphData.value = null; // 清空旧图谱
+
+                    try {
+                        console.log(`[前端] 开始搜索: ${query.value}`);
+                        
+                        // --- 1. 获取详情 ---
+                        const resDetail = await axios.get(`${API_URL}/detail/${query.value}`);
+                        console.log("[前端] 详情接口返回:", resDetail.data);
+                        
+                        // 智能解析数据结构
+                        let d = resDetail.data;
+                        if (d.data && d.success) d = d.data; // 解包
+                        
+                        // 容错处理：只要有任何字段就显示
+                        if (d) {
+                            const desc = d.description || d.detail || d.summary || "AI 暂未生成简介";
+                            const title = d.title || query.value;
+                            const author = d.author || "未知";
+                            const score = d.score || "暂无";
+                            const status = d.status || "未知";
+                            
+                            detailText.value = `《${title}》\n\n作者：${author}\n评分：${score}\n状态：${status}\n\n【简介】\n${desc}`;
+                        } else {
+                            detailText.value = "未获取到有效书籍信息，请查看控制台日志。";
+                        }
+
+                        // --- 2. 获取图谱 ---
+                        try {
+                            const resGraph = await axios.post(`${API_URL}/relationship-graph`, { book_name: query.value });
+                            console.log("[前端] 图谱接口返回:", resGraph.data);
+                            
+                            let gData = resGraph.data;
+                            if (gData.data && gData.success) gData = gData.data;
+
+                            // 存起来，不要马上画！
+                            if (gData.graph || gData.nodes) {
+                                cachedGraphData.value = gData.graph || gData;
+                                // 如果当前就在图谱页，顺便画一下
+                                if (activeTab.value === 'graph') {
+                                    nextTick(() => renderChart(cachedGraphData.value));
+                                }
+                            }
+                        } catch (errGraph) {
+                            console.warn("图谱加载失败:", errGraph);
+                        }
+
+                    } catch (e) {
+                        ElementPlus.ElMessage.error('请求出错，请检查后端黑窗口');
+                        console.error(e);
+                        detailText.value = `请求出错: ${e.message}`;
+                    } finally {
+                        loading.value = false;
+                    }
+                };
+
+                const renderChart = (data) => {
+                    const dom = document.getElementById('mainChart');
+                    if (!dom) return; // 防御性编程
+                    
+                    // 销毁旧实例，防止重影
+                    const existingChart = echarts.getInstanceByDom(dom);
+                    if (existingChart) existingChart.dispose();
+
+                    const chart = echarts.init(dom);
+                    
+                    const nodes = (data.nodes || []).map(n => ({ 
+                        id: String(n.id), 
+                        name: n.name, 
+                        // 根据类型判断大小：主角大一点
+                        symbolSize: (n.type && (n.type.includes('主') || n.type.includes('取经'))) ? 60 : 35, 
+                        category: (n.type && (n.type.includes('主') || n.type.includes('取经'))) ? 0 : 1,
+                        value: n.type,
+                        label: { show: true }
+                    }));
+                    
+                    const edges = (data.edges || []).map(e => ({ 
+                        source: String(e.source), 
+                        target: String(e.target), 
+                        value: e.relation,
+                        label: { show: true, formatter: '{c}' } // 显示关系文字
+                    }));
+
+                    chart.setOption({
+                        title: { text: '人物关系网络', left: 'center' },
+                        tooltip: {},
+                        legend: { bottom: 0, data: ['核心人物', '其他人物'] },
+                        series: [{
+                            type: 'graph',
+                            layout: 'force',
+                            roam: true, // 允许缩放和平移
+                            categories: [{ name: '核心人物' }, { name: '其他人物' }],
+                            data: nodes,
+                            links: edges,
+                            edgeSymbol: ['none', 'arrow'], // 加箭头
+                            edgeSymbolSize: 10,
+                            force: { 
+                                repulsion: 800, // 斥力大一点，图更开阔
+                                edgeLength: 200 
+                            },
+                            lineStyle: { color: 'source', curveness: 0.1 }
+                        }]
+                    });
+                    
+                    // 监听窗口大小变化，自动调整图表
+                    window.addEventListener('resize', () => chart.resize());
+                };
+
+                return { query, loading, hasSearched, activeTab, detailText, doSearch, goHome };
+            }
+        });
+        app.use(ElementPlus);
+        app.mount('#app');
+    </script>
+</body>
+</html>

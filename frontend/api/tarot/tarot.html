@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>塔罗之门 - 开启你的占卜</title>
+    <link rel="stylesheet" href="../tarot/tarot.css">
+</head>
+<body>
+    <div class="tarot-container">
+        <header>
+            <h1>灵感塔罗</h1>
+            <p>默想你的问题，让星辰指引方向</p>
+        </header>
+
+        <section class="input-section">
+            <textarea id="tarot-question" placeholder="输入你想要占卜的问题（例如：我近期的事业运势如何？）"></textarea>
+            <button id="divine-btn" onclick="handleDivine()">开启占卜</button>
+        </section>
+
+        <div id="loading-area" class="hidden">
+            <div class="spinner"></div>
+            <p>牌阵抽取中...</p>
+        </div>
+
+        <section id="result-section" class="hidden">
+            <div class="card-display" id="card-display">
+                </div>
+            <div class="interpretation-box">
+                <h3>牌面解读</h3>
+                <div id="interpretation-text"></div>
+                
+                <div id="advice-container" class="hidden">
+                    <h3>导师建议</h3>
+                    <p id="advice-text"></p>
+                </div>
+            </div>
+            <button class="reset-btn" onclick="location.reload()">重新占卜</button>
+        </section>
+    </div>
+
+    <script src="../../app.js"></script>
+    <script src="../tarot/tarot.js"></script>
+</body>
+</html>

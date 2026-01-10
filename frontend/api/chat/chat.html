@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI 角色扮演聊天</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="../../style.css">
+    <link rel="stylesheet" href="chat.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- 侧边栏 -->
+        <aside class="sidebar">
+            <div class="character-profile">
+                <div class="avatar-container">
+                    <img src="robot.jpg" alt="AI头像">
+                </div>
+                <h2 id="character-name">AI 守护者</h2>
+                <p class="character-tag">沉浸式角色扮演</p>
+            </div>
+            
+            <!-- 角色选择 -->
+            <div class="role-selection">
+                <h3>选择角色</h3>
+                <select id="role-select">
+                    <option value="通用助手">通用助手</option>
+                    <option value="孔子">孔子</option>
+                    <option value="苏格拉底">苏格拉底</option>
+                    <option value="爱因斯坦">爱因斯坦</option>
+                    <option value="鲁迅">鲁迅</option>
+                    <option value="诸葛亮">诸葛亮</option>
+                    <option value="达芬奇">达芬奇</option>
+                    <option value="牛顿">牛顿</option>
+                    <option value="居里夫人">居里夫人</option>
+                    <option value="自定义">自定义</option>
+                </select>
+                <input type="text" id="custom-role" placeholder="输入自定义角色..." style="display:none;">
+            </div>
+            
+            <div class="session-info">
+                <div class="info-item">
+                    <i class="fas fa-key"></i>
+                    <span>会话 ID</span>
+                    <code id="conv-id">未开始</code>
+                </div>
+                <button class="new-chat-btn" onclick="resetChat()">
+                    <i class="fas fa-plus"></i> 开启新对话
+                </button>
+            </div>
+            
+            <div class="sidebar-footer">
+                <a href="../../index.html" class="back-link">
+                     返回主页
+                </a>
+            </div>
+        </aside>
+
+        <!-- 主聊天区域 -->
+        <main class="chat-main">
+            <header class="chat-header">
+                <div class="header-left">
+                    
+                    <span>角色扮演对话</span>
+                </div>
+                
+            </header>
+
+            <div id="chat-messages" class="messages-container">
+                <div class="welcome-message">
+                    <h3>欢迎来到角色扮演世界！</h3>
+                    <p>选择一个角色开始一段独特的对话体验</p>
+                </div>
+                <div class="message ai-message">
+                    <div class="avatar">
+                        <img src="robot.jpg" alt="AI">
+                    </div>
+                    <div class="message-content">
+                        <div class="message-bubble">
+                            <p>你好！我是你的 AI 伙伴。请选择一个角色，让我们开始一段精彩的角色扮演对话吧！</p>
+                        </div>
+                        <div class="message-time">现在</div>
+                    </div>
+                </div>
+            </div>
+
+            <footer class="chat-input-area">
+                <div class="input-wrapper">
+                    <textarea id="user-input" placeholder="输入消息..." rows="1"></textarea>
+                    <button id="send-btn" class="send-btn">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </div>
+                <div class="input-hints">
+                    <small>按 Enter 发送，Shift+Enter 换行</small>
+                </div>
+            </footer>
+        </main>
+    </div>
+
+    <script src="../../app.js"></script>
+    <script src="chat.js"></script>
+</body>
+</html>

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>智能聊天系统</title>
+    <link rel="stylesheet" href="../chat/chat.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="chat-container">
+        <!-- 侧边栏 -->
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <h2><i class="fas fa-robot"></i> 聊天助手</h2>
+                <button class="btn-new-chat" id="newChatBtn">
+                    <i class="fas fa-plus"></i> 新建会话
+                </button>
+            </div>
+            <div class="conversation-list" id="conversationList">
+                <!-- 会话历史将动态加载 -->
+            </div>
+            <div class="user-info">
+                <div class="user-avatar">
+                    <i class="fas fa-user"></i>
+                </div>
+                <div class="user-details">
+                    <span class="user-name" id="userName">用户</span>
+                    <span class="user-id" id="userId">ID: 未设置</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 主聊天区域 -->
+        <div class="main-chat">
+            <!-- 聊天头部 -->
+            <div class="chat-header">
+                <div class="chat-title">
+                    <h3 id="currentConversationTitle">新会话</h3>
+                    <span class="conversation-id" id="currentConversationId"></span>
+                </div>
+                <div class="chat-controls">
+                    <label class="switch">
+                        <input type="checkbox" id="streamToggle">
+                        <span class="slider"></span>
+                    </label>
+                    <span class="stream-label">流式响应</span>
+                    <button class="btn-clear" id="clearChatBtn">
+                        <i class="fas fa-trash-alt"></i> 清空
+                    </button>
+                </div>
+            </div>
+
+            <!-- 消息区域 -->
+            <div class="messages-container" id="messagesContainer">
+                <!-- 初始欢迎消息 -->
+                <div class="message bot">
+                    <div class="message-avatar">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <div class="message-content">
+                        <div class="message-text">
+                            你好！我是智能助手，请问有什么可以帮助您的？
+                        </div>
+                        <div class="message-time">刚刚</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 输入区域 -->
+            <div class="input-area">
+                <div class="input-container">
+                    <textarea 
+                        id="messageInput" 
+                        placeholder="输入消息... (Shift+Enter换行，Enter发送)" 
+                        rows="1"></textarea>
+                    <div class="input-controls">
+                        <div class="user-id-input">
+                            <label for="userIdInput">用户ID:</label>
+                            <input type="text" id="userIdInput" placeholder="请输入用户ID" value="test_user_001">
+                        </div>
+                        <button class="btn-send" id="sendBtn">
+                            <i class="fas fa-paper-plane"></i> 发送
+                        </button>
+                    </div>
+                </div>
+                <div class="api-status">
+                    <span id="apiStatus">就绪</span>
+                    <span class="connection-type" id="connectionType">非流式</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 系统通知 -->
+        <div id="notification" class="notification"></div>
+    </div>
+
+    <!-- 加载JavaScript -->
+    <script src="../chat/chat.js"></script>
+</body>
+</html>

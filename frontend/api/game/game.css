@@ -1,0 +1,327 @@
+/* game.css */
+:root {
+    --game-bg: #fdfbf7;
+    --text-color: #2c3e50;
+    --accent-color: #8e44ad;
+    --sidebar-bg: #f2f0eb; /* 侧边栏底色，比气泡稍微深一点 */
+}
+
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.app-container {
+    display: flex;
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* --- 侧边栏改造 (气泡风格) --- */
+.sidebar {
+    width: 300px;
+    background-color: var(--sidebar-bg);
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: 2px 0 10px rgba(0,0,0,0.05);
+    z-index: 2;
+}
+
+/* 核心：白色气泡卡片 */
+.game-setup-bubble {
+    background: #ffffff;
+    border-radius: 24px; /* 大圆角 */
+    padding: 25px;
+    box-shadow: 0 10px 25px rgba(142, 68, 173, 0.08); /* 柔和阴影 */
+    border: 1px solid rgba(255,255,255,1);
+}
+
+.bubble-header h2 {
+    margin-top: 0;
+    margin-bottom: 20px;
+    color: var(--accent-color);
+    font-size: 1.4rem;
+    text-align: center;
+}
+
+/* 输入框样式改造 */
+.input-group {
+    margin-bottom: 20px;
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: #555;
+    font-size: 0.9rem;
+}
+
+.bubble-input {
+    width: 100%;
+    padding: 12px 15px;
+    border-radius: 50px; /* 胶囊形状 */
+    border: 2px solid transparent; /* 默认无边框 */
+    background: #f4f6f8; /* 浅灰背景 */
+    color: #333;
+    font-size: 0.95rem;
+    transition: all 0.3s ease;
+    box-sizing: border-box; /* 防止padding撑破宽度 */
+    outline: none;
+}
+
+.bubble-input:focus {
+    background: #fff;
+    border-color: var(--accent-color);
+    box-shadow: 0 0 0 3px rgba(142, 68, 173, 0.1);
+}
+
+.bubble-input.readonly {
+    background: #e9ecef;
+    color: #888;
+    cursor: default;
+}
+
+/* 按钮样式改造 */
+.action-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 10px;
+}
+
+.bubble-btn {
+    border: none;
+    padding: 12px 20px;
+    border-radius: 50px; /* 胶囊形状 */
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+}
+
+.bubble-btn:active {
+    transform: scale(0.98);
+}
+
+.primary-btn {
+    background: linear-gradient(135deg, var(--accent-color), #9b59b6);
+    color: white;
+    box-shadow: 0 4px 10px rgba(142, 68, 173, 0.3);
+}
+
+.primary-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(142, 68, 173, 0.4);
+}
+
+.secondary-group {
+    display: flex;
+    gap: 10px;
+}
+
+.secondary-btn {
+    background: #fff;
+    border: 1px solid #ddd;
+    color: #666;
+    font-size: 0.9rem;
+    padding: 10px;
+}
+
+.secondary-btn:hover:not(:disabled) {
+    border-color: var(--accent-color);
+    color: var(--accent-color);
+    background: #fafafa;
+}
+
+.secondary-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.sidebar-footer {
+    text-align: center;
+    margin-top: 20px;
+}
+.back-link {
+    color: #999;
+    text-decoration: none;
+    transition: color 0.3s;
+}
+.back-link:hover {
+    color: var(--accent-color);
+}
+
+
+/* --- 右侧游戏主区域 (保持原有风格，微调) --- */
+
+.game-main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    background-color: var(--game-bg);
+    padding: 25px;
+    position: relative;
+    box-sizing: border-box;
+}
+
+/* 状态栏 HUD */
+.game-hud {
+    display: flex;
+    justify-content: space-between;
+    padding: 15px 25px;
+    background: white;
+    border-radius: 16px; /* 更圆润 */
+    box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+    margin-bottom: 20px;
+}
+
+.stat-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #444;
+}
+
+.hp-bar-bg {
+    width: 150px;
+    height: 12px;
+    background: #e0e0e0;
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+#hp-bar {
+    height: 100%;
+    background: #ff4757;
+    transition: width 0.5s ease;
+}
+
+/* 剧情区域 */
+.story-container {
+    flex: 1;
+    overflow-y: auto;
+    padding: 25px;
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.02); /* 改为外阴影，更干净 */
+    margin-bottom: 20px;
+    font-size: 1.1rem;
+    line-height: 1.8;
+    color: #444;
+}
+
+.story-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    color: #ccc;
+}
+.story-placeholder i { font-size: 3rem; margin-bottom: 10px; }
+
+.story-text-block {
+    margin-bottom: 20px;
+    animation: fadeIn 0.5s ease;
+}
+
+.story-text-block.ai {
+    background: #fdfbf7; /* 淡淡的纸色背景 */
+    padding: 15px;
+    border-radius: 0 15px 15px 15px;
+    border-left: 4px solid var(--accent-color);
+}
+
+.story-text-block.user {
+    text-align: right;
+    color: #888;
+    font-style: italic;
+    font-size: 0.95rem;
+    margin-bottom: 10px;
+    background: #f0f2f5;
+    padding: 10px 15px;
+    border-radius: 15px 15px 0 15px;
+    display: inline-block;
+    float: right;
+    clear: both;
+}
+/* 清除浮动 */
+.story-text-block::after {
+    content: "";
+    display: table;
+    clear: both;
+}
+
+/* 选项区域 */
+.choices-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+    min-height: 80px;
+}
+
+.choice-btn {
+    padding: 15px;
+    background: white;
+    border: 1px solid #ddd;
+    color: #555;
+    border-radius: 12px; /* 圆角 */
+    cursor: pointer;
+    font-size: 1rem;
+    transition: all 0.2s;
+    font-weight: 600;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+.choice-btn:hover {
+    border-color: var(--accent-color);
+    color: var(--accent-color);
+    background: #fbf6ff;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(142, 68, 173, 0.2);
+}
+
+/* 加载动画 */
+.loading-overlay {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(255,255,255,0.8);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+    backdrop-filter: blur(4px);
+    border-radius: 16px;
+}
+
+.spinner {
+    width: 40px;
+    height: 40px;
+    border: 4px solid #f3f3f3;
+    border-top: 4px solid var(--accent-color);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin-bottom: 15px;
+}
+
+@keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+/* 移动端适配 */
+@media (max-width: 768px) {
+    .app-container { flex-direction: column; height: auto; overflow-y: auto; }
+    .sidebar { width: auto; }
+    .game-main { height: 80vh; }
+}

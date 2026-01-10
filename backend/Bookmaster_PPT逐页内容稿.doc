@@ -1,0 +1,154 @@
+{\rtf1\ansi\deff0
+{\fonttbl{\f0 Arial;}{\f1 Courier New;}}
+\fs24
+\b Bookmaster \u39033?\u30446?\u27719?\u25253?PPT\u36880?\u39029?\u20869?\u23481?\u31295?\u65288?\u21487?\u30452?\u25509?\u29031?\u27492?\u20570?PPT\u65289\b0\par
+\par
+\b \u35828?\u26126?\b0\par
+\pard\sa200
+\u26412?\u25991?\u26723?\u26159?\u36880?\u39029?PPT\u33050?\u26412?\u65288?\u27599?\u39029?\u21253?\u21547?\u65306?\u26631?\u39064?\u39029?\u38754?\u35201?\u28857?\u65292?\u24314?\u35758?\u37197?\u22270?/\u22270?\u31034?\u65292?\u35762?\u31295?/\u22791?\u27880?\u65289\u12290?\par
+\u20854?\u20013?\u30340?\u8220?\u22270?\u8221?\u29992?ASCII\u32472?\u21046?\u65292?\u20570?PPT\u26102?\u21487?\u29992?\u32472?\u22270?\u24037?\u20855?\u25110?PPT\u24418?\u29366?\u22797?\u21051?\u12290?\par
+\pard\par
+\par
+\b \u31532?1\u39029?\u65306?\u23553?\u38754?\b0\par
+\pard\sa120
+- \u26631?\u39064?\u65306?Bookmaster\u65306?\u22522?\u20110? Coze \u26234?\u33021?\u20307?\u30340?\u20070?\u31821?\u25512?\u33616?\u19982?\u20114?\u21160?\u24179?\u21488?\u65288?\u21518?\u31471?\u65289\par
+- \u21103?\u26631?\u39064?\u65306?FastAPI + Celery + Redis + PostgreSQL + Coze Chat API\u65288?CN\u65289\par
+- \u20449?\u24687?\u65306?\u22995?\u21517? / \u26085?\u26399? / v1.0.0\par
+\pard\par
+\i \u35762?\u31295?\u22791?\u27880?\u65306?\i0 \par
+\pard\sa120
+\u26412?\u27425?\u27719?\u25253?\u32858?\u28966?\u8220?\u21518?\u31471?\u24037?\u31243?\u21270?\u33853?\u22320? + \u39640?\u24182?\u21457?/\u38271?\u20219?\u21153?\u22788?\u29702? + Coze API\u23553?\u35013? + \u22810?\u29609?\u27861?\u33021?\u21147?\u38598?\u25104?\u8221\u12290?\par
+\pard\par
+\par
+\b \u31532?2\u39029?\u65306?\u39033?\u30446?\u30446?\u26631?\u19982?\u26680?\u24515?\u20215?\u20540?\b0\par
+\pard\sa120
+- \u30446?\u26631?\u65306?\u23558? Coze \u24050?\u21457?\u24067?\u26234?\u33021?\u20307?\u33021?\u21147?\u33853?\u21040?\u21487?\u36816?\u34892?\u21518?\u31471?\u65292?\u25552?\u20379?\u32479?\u19968?API \u32473?\u21069?\u31471?\u35843?\u29992?\par
+- \u20215?\u205401\u65306?\u32479?\u19968?\u23553?\u35013? Coze Chat API\u65288?\u20860?\u23481?\u20013?\u22269?\u21306?\u36820?\u22238?\u26684?\u24335?\u65292?\u25903?\u25345?\u27969?\u24335?\u65289\par
+- \u20215?\u205402\u65306?\u38271?\u32791?\u26102?\u20219?\u21153?\u24322?\u27493?\u21270?\u65288?\u35270?\u39057?\u29983?\u25104?\u65289\par
+- \u20215?\u205403\u65306?\u29366?\u24577?\u22411?\u29609?\u27861?\u25903?\u25345?\u19978?\u19979?\u25991?\u20445?\u25345?\u19982?\u24674?\u22797?\par
+- \u20215?\u205404\u65306?\u25991?\u26723?+\u33050?\u26412?+\u25925?\u38556?\u25490?\u26597?\u12300?\u21487?\u20877?\u29616?\u12301?\par
+\pard\par
+\par
+\b \u31532?3\u39029?\u65306?\u24635?\u20307?\u26550?\u26500?\u65288?\u39640?\u23618?\u65289\b0\par
+\pard\sa120
+- API Server\u65306FastAPI\par
+- Worker\u65306Celery Worker\par
+- Redis\u65306Broker + \u29366?\u24577?\u32531?\u23384?\par
+- PostgreSQL\u65306\u25345?\u20037?\u21270?\u25968?\u25454?\par
+- Coze\u65306\u32479?\u19968?\u36208? Chat API\u65288?/open_api/v2/chat\u65289\par
+\pard\par
+{\f1\fs22
+\par
+\u25991?\u26412?\u26550?\u26500?\u22270?\u65306\par
+Client -> FastAPI API -> Coze CN API\par
+          |            \par
+          +-> Redis (queue/state) <-> PostgreSQL\par
+          |\par
+          +-> Celery Worker -> Coze -> PostgreSQL\par
+}\par
+\par
+\b \u31532?4\u39029?\u65306?\u25216?\u26415?\u26688?\u19982?\u24037?\u31243?\u32467?\u26500?\b0\par
+\pard\sa120
+- FastAPI / Celery / Redis / PostgreSQL / SQLAlchemy / Alembic / httpx\par
+- \u20998?\u23618?\u65306config/core/modules/models/schemas\par
+\pard\par
+\b \u31532?5\u39029?\u65306?\u20851?\u38190?\u33021?\u21147?1\u2014CozeClient\u32479?\u19968?\u23553?\u35013?\b0\par
+\pard\sa120
+- \u32479?\u19968?\u20837?\u21475?\u65306src/core/coze_client.py\par
+- CN\u21306?\u24046?\u24322?\u65306payload\u20351?user\u65292\u36820?\u22238?\u20174?messages[]\u25214 type=answer\par
+- \u36229?\u26102?\u65306\u25552?\u39640?\u21040?120s\par
+- \u27969?\u24335?\u65306chat_stream\u65288\u35299?\u26512 data:\u65289\par
+\pard\par
+\b \u31532?6\u39029?\u65306?\u27969?\u24335?\u23545?\u35805?\u65288SSE\u65289\b0\par
+\pard\sa120
+- \u31471?\u28857?\u65306POST /api/chat/stream\par
+- \u36820?\u22238?\u65306text/event-stream\par
+- \u20307?\u39564?\u65306\u36793?\u29983?\u25104?\u36793?\u26174?\u31034\par
+\pard\par
+{\f1\fs22
+\u26102?\u24207?\u65306 Client -> FastAPI -> Coze(stream) \u65292\u36820?\u22238 data chunks -> [DONE]\par
+}\par
+\par
+\b \u31532?7\u39029?\u65306?\u35270?\u39057?\u29983?\u25104?\u24322?\u27493?\u21270?\u65288\u38431?\u21015?\u65289\b0\par
+\pard\sa120
+- POST /api/videos/generate -> \u36820?\u22238 task_id\par
+- Worker\u65306\u28040?\u36153\u20219?\u21153\u65292\u26356?\u26032 video_tasks \u29366?\u24577\par
+- GET /api/videos/task/{task_id}\par
+\pard\par
+\b \u31532?8\u39029?\u65306AVG\u25991?\u23383?\u20882?\u38505?\u65288Redis\u29366?\u24577?\u26426?\u65289\b0\par
+\pard\sa120
+- start/action/state/save \u56db?\u31867?API\par
+- \u20174 Redis \u21462\u29366?\u24577\u65292\u25509?\u32382 conversation_id \u20445?\u25345 Coze \u19978?\u19979?\u25991\par
+\pard\par
+\b \u31532?9\u39029?\u65306\u24674?\u22797?\u29366?\u24577\u2014\u2014\u27809?\u26377?\u36873?\u39033?\u95EE?\u39064?\u19982?\u20462?\u22797?\b0\par
+\pard\sa120
+- \u38382?\u39064?\u65306/state \u32570 choices/game_over \u23548?\u33268?\u21069?\u31471?\u26080?\u27861?\u32487?\u32493\par
+- \u20462?\u22797?\u65306get_game_state \u36820?\u22238\u34917\u20840 choices/game_over\par
+\pard\par
+\b \u31532?10\u39029?\u65306\u21382?\u21490?\u35760?\u24405?\u25130?\u26029?\u95EE?\u39064?\u19982?\u26041?\u266081\u2014\u20445?\u23384?\u23436?\u25972?\u20869?\u23481?\b0\par
+\pard\sa120
+- \u38382?\u39064?\u65306history.response \u21482?\u20445?\u23384 100 \u23383\par
+- \u26041?\u266081\u65306\u20445?\u23384?\u23436?\u25972 content\u65288\u29992\u6237\u20307?\u39564?\u26368?\u22909\u65289\par
+\pard\par
+\b \u31532?11\u39029?\u65306\u20154?\u29289?\u20851?\u31995?\u22270?\u35889?\u65288role_relation_figure\u65289\b0\par
+\pard\sa120
+- POST /api/books/relationship-graph\par
+- \u36755?\u20986 nodes/edges JSON\par
+- \u26381?\u21153?\u31471?\u35299?\u26512\u20860?\u23481\u65288\u32431JSON/\u24102\u25991\u23383\u65289\par
+\pard\par
+\b \u31532?12\u39029?\u65306\u36328?\u26102?\u31354?\u23545?\u35805\u2014\u4ECE\u21442?\u25968?\u32321?\u29712\u21040\u20840\u33258?\u21160?\b0\par
+\pard\sa120
+- \u28436?\u36827?\u65306v0 -> \u26041?\u2660B -> \u26041?\u2660C\par
+- \u26041?\u2660C\u65306continue \u21482?\u38656 user_id + user_input\par
+\pard\par
+\b \u31532?13\u39029?\u65306Roleplay\u26041?\u2660C\u20869?\u37096?\u673a?\u21046\u2014Redis\u38190?\u35774?\u35745?\b0\par
+\pard\sa120
+- roleplay:context:{conversation_id}\par
+- roleplay:active:{user_id}\par
+- TTL=3600s\par
+\pard\par
+\b \u31532?14\u39029?\u65306\u25968?\u25454?\u24211?\u35774?\u35745\u2014ERD\u31616?\u22270?\b0\par
+\pard\sa120
+- video_tasks / game_saves / chat_history\par
+\pard\par
+\b \u31532?15\u39029?\u65306\u23436?\u25972API\u22320?\u22270?\b0\par
+\pard\sa120
+\u24314?\u35758\u29992\u8868?\u26684\u65306\u31471?\u28857/\u26041?\u27861/\u27169?\u22359/\u26159?\u21542?\u24322?\u27493\par
+\pard\par
+\b \u31532?16\u39029?\u65306\u25925?\u38556?\u25490?\u26597\u19982\u31283?\u23450?\u24615?\u65288\u38382?\u31572\u27719?\u24635\u65289\b0\par
+\pard\sa120
+- \u31471?\u21475?\u21344?\u29992 -> lsof/kill \u811a?\u26412\u21270\par
+- Coze token/URL \u38382?\u39064 -> CN base_url + chat \u32479?\u19968\par
+- Alembic enum \u37325?\u22797 -> if_not_exists\par
+- \u36229?\u26102 -> \u25552?\u39640?\u36229?\u26102 + \u24322?\u27493\par
+\pard\par
+\b \u31532?17\u39029?\u65306\u24615?\u33021?\u19982?\u24182?\u21457?\u31574?\u30053\b0\par
+\pard\sa120
+- \u30701?\u35831?\u27714?\u20248?\u20808\par
+- \u38271?\u20219?\u21153?\u38431?\u21015\par
+- TTL\u25511?\u21046\u29366?\u24577\par
+- \u21487?\u35266?\u27979\u65306\u26085?\u24535/\u38169?\u35823\u30721\par
+\pard\par
+\b \u31532?18\u39029?\u65306Demo\u28436?\u31034?\u33050?\u26412\b0\par
+\pard\sa120
+1) /docs\par
+2) /api/chat/message\par
+3) /api/chat/stream\par
+4) /api/books/relationship-graph\par
+5) /api/game/start + action + state + action\par
+6) /api/videos/generate + task\par
+\pard\par
+\b \u31532?19\u39029?\u65306\u36845?\u20195?\u26102?\u38388?\u32447\b0\par
+\pard\sa120
+M1\u2013M7 \u65306\u65288\u25688?\u35201\u65289\par
+\pard\par
+\b \u31532?20\u39029?\u65306\u21518?\u32493?\u35268?\u21010\b0\par
+\pard\sa120
+- \u21830?\u19994?\u21270\u65306token\u19981\u30828?\u32534\u30721\par
+- \u24322?\u27493?\u5316 book/search\par
+- roleplay \u22810?\u20250?\u35805\par
+- \u26356?\u24378?\u89e3?\u26512\u27807?\u25103?\u32467?\u26524\par
+\pard\par
+}
+
+

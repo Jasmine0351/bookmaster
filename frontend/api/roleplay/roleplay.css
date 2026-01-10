@@ -1,0 +1,50 @@
+/* roleplay.css */
+body {
+    background: linear-gradient(135deg, #1a1c2c 0%, #4a192c 100%);
+    color: #fff;
+    font-family: 'PingFang SC', sans-serif;
+    height: 100vh;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.hidden { display: none !important; }
+
+/* 设置卡片样式 */
+.setup-card {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    padding: 40px;
+    border-radius: 20px;
+    width: 400px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+}
+
+.input-group { margin-bottom: 20px; text-align: left; }
+.input-group label { display: block; margin-bottom: 8px; color: #ccc; font-size: 0.9rem; }
+.input-group input, .input-group textarea {
+    width: 100%; padding: 12px; background: rgba(0,0,0,0.3);
+    border: 1px solid #6366f1; border-radius: 8px; color: #fff; outline: none;
+}
+
+/* 聊天框样式 */
+.chat-wrapper {
+    width: 90vw; max-width: 800px; height: 80vh;
+    background: rgba(0,0,0,0.6); display: flex; flex-direction: column;
+    border-radius: 15px; border: 1px solid #444; overflow: hidden;
+}
+
+.chat-header {
+    padding: 15px 20px; background: #6366f1;
+    display: flex; justify-content: space-between; align-items: center;
+}
+
+.message-container { flex: 1; padding: 20px; overflow-y: auto; display: flex; flex-direction: column; gap: 15px; }
+.msg { max-width: 80%; padding: 12px 16px; border-radius: 12px; line-height: 1.6; }
+.user-msg { align-self: flex-end; background: #6366f1; border-bottom-right-radius: 2px; }
+.ai-msg { align-self: flex-start; background: #333; border-bottom-left-radius: 2px; }
+
+.input-box { padding: 20px; display: flex; gap: 10px; background: #222; }
+.input-box textarea { flex: 1; background: #111; color: #fff; border: none; padding: 10px; border-radius: 5px; resize: none; }

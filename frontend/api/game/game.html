@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI 文字冒险游戏</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="../../style.css">
+    <link rel="stylesheet" href="game.css">
+</head>
+<body>
+    <div class="app-container">
+        <aside class="sidebar">
+            <div class="game-setup-bubble">
+                <div class="bubble-header">
+                    <h2> 冒险设置</h2>
+                </div>
+                
+                <div class="bubble-body">
+                    <div class="input-group">
+                        <label>书籍/剧本名称</label>
+                        <input type="text" id="book-name" class="bubble-input" placeholder="例如：三体、西游记..." value="西游记">
+                    </div>
+
+                    <div class="input-group">
+                        <label>你的 ID (自动生成)</label>
+                        <input type="text" id="user-id" class="bubble-input readonly" readonly>
+                    </div>
+
+                    <div class="action-buttons">
+                        <button id="start-btn" class="bubble-btn primary-btn">
+                            <i class="fas fa-play"></i> 开始新游戏
+                        </button>
+                        
+                        <div class="secondary-group">
+                            <button id="resume-btn" class="bubble-btn secondary-btn">
+                                <i class="fas fa-sync"></i> 恢复
+                            </button>
+                            <button id="save-btn" class="bubble-btn secondary-btn" disabled>
+                                <i class="fas fa-save"></i> 保存
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                </div>
+            
+            <div class="sidebar-footer">
+                <a href="../../index.html" class="back-link">
+                    <i class="fas fa-home"></i> 返回主页
+                </a>
+            </div>
+        </aside>
+
+        <main class="game-main">
+            <header class="game-hud">
+                <div class="stat-item">
+                    <i class="fas fa-heart" style="color: #ff4757;"></i>
+                    <span>HP: <b id="hp-val">100</b></span>
+                    <div class="hp-bar-bg"><div id="hp-bar" style="width: 100%;"></div></div>
+                </div>
+                <div class="stat-item">
+                    <i class="fas fa-clock" style="color: #2ed573;"></i>
+                    <span>回合: <b id="round-val">1</b></span>
+                </div>
+            </header>
+
+            <div id="story-container" class="story-container">
+                <div class="story-placeholder">
+                    <i class="fas fa-book-open"></i>
+                    <p>请输入书籍名称并点击“开始新游戏”...</p>
+                </div>
+            </div>
+
+            <div id="choices-container" class="choices-container">
+            </div>
+            
+            <div id="loading-overlay" class="loading-overlay" style="display: none;">
+                <div class="spinner"></div>
+                <p>AI 正在通过 Redis 计算命运...</p>
+            </div>
+        </main>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
